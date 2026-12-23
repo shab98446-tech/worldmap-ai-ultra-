@@ -5,24 +5,19 @@ workflow_dispatch:
 
 jobs:
 build:
-name: Android Build
 runs-on: ubuntu-latest
-
 steps:
-  - name: Checkout Repository
-    uses: actions/checkout@v4
+- name: Checkout Repository
+uses: actions/checkout@v4
 
-  - name: Setup Java 17
+  - name: Setup Java
     uses: actions/setup-java@v4
     with:
       distribution: temurin
       java-version: '17'
 
-  - name: Extract Android Project ZIP
-    run: |
-      unzip -o WorldMapAIUltra_Phase1.zip -d project
+  - name: Extract ZIP
+    run: unzip -o WorldMapAIUltra_Phase1.zip -d project
 
-  - name: Check Project Files
-    run: |
-      find project -name gradlew -type f
-      echo "ZIP extraction completed"
+  - name: Check Extracted Files
+    run: find project -type f | head -50
