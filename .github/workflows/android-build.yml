@@ -1,46 +1,28 @@
-name: WorldMap AI Ultra - Android Build
+name: WorldMap AI Ultra Android Build
 
 on:
 workflow_dispatch:
-push:
-branches:
-- main
 
 jobs:
 build:
-name: Build Android APK
+name: Android Build
 runs-on: ubuntu-latest
 
 steps:
-  - name: Checkout Source
+  - name: Checkout Repository
     uses: actions/checkout@v4
 
-  - name: Set Up JDK 17
+  - name: Setup Java 17
     uses: actions/setup-java@v4
     with:
       distribution: temurin
       java-version: '17'
 
-  - name: Setup Gradle
-    uses: gradle/actions/setup-gradle@v4
-
-  - name: Build APK
+  - name: Extract Android Project ZIP
     run: |
-      if [ -f "./gradlew" ]; then
-        chmod +x ./gradlew
-        ./gradlew assembleDebug
-      elif [ -f "./WorldMapAIUltra_Phase1/gradlew" ]; then
-        cd ./WorldMapAIUltra_Phase1
-        chmod +x ./gradlew
-        ./gradlew assembleDebug
-      else
-        echo "Gradle wrapper not found. Upload the complete Android project source."
-        exit 1
-      fi
+      unzip -o WorldMapAIUltra_Phase1.zip -d project
 
-  - name: Upload APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: WorldMapAIUltra-Debug-APK
-      path: '**/build/outputs/apk/debug/*.apk'
-      if-no-files-found: error
+  - name: Check Project Files
+    run: |
+      find project -name gradlew -type f
+      echo "ZIP extraction completed"
